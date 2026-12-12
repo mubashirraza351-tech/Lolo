@@ -13,17 +13,18 @@ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:en
 *{box-sizing:border-box}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:'Fredoka',ui-rounded,'Trebuchet MS',system-ui,sans-serif;font-size:17px;line-height:1.4;min-height:100vh}
-#app{max-width:480px;margin:0 auto;padding:16px 18px 40px}
+#app{max-width:480px;margin:0 auto;padding:16px 18px 60px}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none}
 button:focus-visible,input:focus-visible{outline:3px solid var(--violet);outline-offset:2px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
 .pill{background:var(--card);border-radius:999px;padding:6px 14px;font-weight:600;display:flex;gap:6px;align-items:center;box-shadow:0 3px 0 var(--line)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
 .logo{font-weight:700;font-size:26px;color:var(--pink2)}
 .stage{display:flex;flex-direction:column;align-items:center;margin:10px 0 6px}
 .bubble{background:var(--card);border-radius:20px;padding:12px 16px;text-align:center;max-width:320px;position:relative;box-shadow:0 3px 0 var(--line);font-weight:500}
 .stage .bubble:after{content:"";position:absolute;bottom:-9px;left:50%;margin-left:-10px;border:10px solid transparent;border-bottom:0;border-top-color:var(--card)}
-.mascot{width:160px;margin-top:14px}
+.mascot{width:150px;margin-top:14px}
 .bounce svg{animation:bn .6s ease}
 .shake svg{animation:sk .4s ease}
 @keyframes bn{30%{transform:translateY(-16px) scale(1.05)}60%{transform:translateY(0) scale(.97)}}
@@ -31,11 +32,6 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--violet);outline
 .idle svg{animation:fl 3.2s ease-in-out infinite}
 @keyframes fl{50%{transform:translateY(-5px)}}
 .card{background:var(--card);border-radius:22px;padding:16px;box-shadow:0 4px 0 var(--line);margin:14px 0}
-.week{display:flex;justify-content:space-between}
-.day{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13px;color:var(--mute);font-weight:500}
-.dot{width:34px;height:34px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-size:18px;border:2px solid var(--line)}
-.dot.done{background:var(--sun);border-color:var(--sun)}
-.dot.today{border-color:var(--violet);border-width:3px}
 .btn{width:100%;padding:15px;border-radius:18px;background:var(--mint);color:#fff;font-weight:700;font-size:19px;box-shadow:0 5px 0 #1E8F6B;transition:transform .08s}
 .btn:active{transform:translateY(4px);box-shadow:0 1px 0 #1E8F6B}
 .btn.alt{background:var(--violet);box-shadow:0 5px 0 #4B3DB8;color:#fff}
@@ -43,8 +39,6 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--violet);outline
 .link{color:var(--mute);text-decoration:underline;display:block;margin:12px auto 0;font-weight:500}
 .stats{display:flex;gap:10px}.stats>div{flex:1;text-align:center}
 .big{font-size:26px;font-weight:700;display:block}
-.lvl{height:10px;background:var(--bg);border-radius:9px;overflow:hidden;margin-top:6px}
-.lvl i{display:block;height:100%;background:var(--pink)}
 .bar{flex:1;height:14px;background:var(--line);border-radius:9px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--mint);border-radius:9px;transition:width .35s}
 .x{font-size:24px;color:var(--mute);padding:0 6px}
@@ -55,7 +49,10 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--violet);outline
 .spks{display:flex;gap:10px;justify-content:center;margin:10px 0}
 .spk{background:var(--violet);color:#fff;border-radius:999px;padding:8px 16px;font-weight:600;box-shadow:0 3px 0 #4B3DB8}
 .opts{display:grid;gap:10px;margin:16px 0}
-.opt{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px;font-weight:600;font-size:19px;box-shadow:0 3px 0 var(--line)}
+.opt{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px;font-weight:600;font-size:19px;box-shadow:0 3px 0 var(--line);width:100%}
+.opt.pl{display:flex;align-items:center;gap:14px;text-align:left}
+.opt.pl small{display:block;color:var(--mute);font-weight:400;font-size:14px}
+.opt.pl span{font-size:34px}
 .opt.ok{border-color:var(--mint);background:#DDF8EE;color:#14664B}
 .opt.no{border-color:var(--coral);background:#FFE3E3;color:#9B2323}
 .slot{min-height:64px;border-top:2px solid var(--line);border-bottom:2px solid var(--line);padding:8px 0;display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
@@ -74,9 +71,14 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--violet);outline
 .hint{color:var(--mute);font-size:14px;text-align:center;margin:8px 0}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .chip{background:var(--bg);border:2px solid var(--line);border-radius:999px;padding:4px 12px;font-weight:500;font-size:15px}
-.chip.on{background:var(--violet);border-color:var(--violet);color:#fff}
 #lang{width:100%;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);font-weight:600;font-size:19px}
 label{font-weight:600;color:var(--mute);font-size:15px}
+.ub{border-radius:18px;color:#fff;padding:12px 16px;margin:28px 0 4px;display:flex;flex-direction:column;box-shadow:0 4px 0 rgba(0,0,0,.2)}
+.ub span{font-size:13px;opacity:.9;font-weight:600}.ub b{font-size:20px}
+.node{display:block;width:68px;height:68px;border-radius:50%;margin-top:18px;font-size:28px;font-weight:700;color:#fff}
+.node.done{background:var(--sun);box-shadow:0 6px 0 #D9A400}
+.node.cur{background:var(--mint);box-shadow:0 6px 0 #1E8F6B;animation:pl 1.4s infinite}
+.node.lock{background:var(--line);box-shadow:0 6px 0 var(--mute);color:var(--mute);font-size:22px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -89,17 +91,24 @@ const dstr=d=>d.toLocaleDateString('en-CA'),today=()=>dstr(new Date());
 const ago=n=>{const d=new Date();d.setDate(d.getDate()-n);return dstr(d)};
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 
-let S={xp:0,streak:0,last:"",days:[],best:0,lessons:0,lang:"Spanish",seen:[]};
+let S={xp:0,streak:0,last:"",days:[],best:0,lessons:0,lang:"Spanish",c:{}};
 try{const v=localStorage.getItem('lolo2');if(v)S=Object.assign(S,JSON.parse(v))}catch(e){}
+if(!S.c)S.c={};
 const save=()=>{try{localStorage.setItem('lolo2',JSON.stringify(S))}catch(e){}};
+const C=()=>S.c[S.lang];
 const liveStreak=()=>(S.last===today()||S.last===ago(1))?S.streak:0;
+const UN=['Hello & basics','Food & drink','People & family','Travel & places','Daily life','Shopping & money','Work & hobbies','Feelings & opinions'];
+const UE=['👋','🍜','👨‍👩‍👧','✈️','🏡','🛍️','💼','💭'];
+const COL=['#2FBF8F','#E8628A','#6C5CE7','#E39A00','#2A8FC0','#D4552F','#6F9E22','#A444C4'];
 
+/* ---------- voice ---------- */
 const TTS='speechSynthesis' in window;
 let voices=[];if(TTS){const lv=()=>{voices=speechSynthesis.getVoices()};lv();speechSynthesis.onvoiceschanged=lv}
 function pickVoice(code){const p=code.toLowerCase().replace('_','-').split('-')[0];
 const c=voices.filter(v=>v.lang.toLowerCase().replace('_','-').startsWith(p));
 return c.find(v=>/neural|natural|premium|enhanced|siri|google/i.test(v.name))||c.find(v=>!v.localService)||c[0]}
-function speak(text,code,rate=.9){if(!TTS)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=code;const v=pickVoice(code);if(v)u.voice=v;u.rate=rate;speechSynthesis.speak(u)}catch(e){}}
+function speak(text,code,rate=.9){if(!TTS)return;try{speechSynthesis.cancel();speechSynthesis.resume();const u=new SpeechSynthesisUtterance(text);u.lang=code;const v=pickVoice(code);if(v)u.voice=v;u.rate=rate;speechSynthesis.speak(u)}catch(e){}}
+function unlock(){if(!TTS)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}}
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let micBad=false;
 const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\p{L}\p{N} ]/gu,'').replace(/\s+/g,' ').trim();
 function sim(a,b){a=norm(a);b=norm(b);const m=a.length,n=b.length;if(!m&&!n)return 1;
@@ -109,6 +118,7 @@ return 1-d[m][n]/Math.max(m,n)}
 function listen(code){return new Promise((res,rej)=>{try{const r=new SR();r.lang=code;r.interimResults=false;r.maxAlternatives=3;
 r.onresult=e=>res([...e.results[0]].map(a=>a.transcript));r.onerror=e=>rej(e.error||'error');r.onend=()=>rej('nospeech');r.start()}catch(e){rej('not-allowed')}})}
 
+/* ---------- mascot ---------- */
 function mascot(m='happy',cls='idle'){
 const mouth=m==='sad'?'<path d="M51 80 Q60 71 69 80" fill="none" stroke="#26214A" stroke-width="3" stroke-linecap="round"/><path d="M39 49 L51 53 M81 49 L69 53" stroke="#26214A" stroke-width="3" stroke-linecap="round"/>':
 m==='cheer'?'<path d="M50 72 Q60 90 70 72 Z" fill="#26214A" stroke="#26214A" stroke-width="3" stroke-linejoin="round"/><path d="M54 79 Q60 85 66 79" fill="#FF5C5C"/>':
@@ -122,50 +132,67 @@ ${g(22,38,-28)}${g(18,54,0)}${g(22,70,28)}${g(98,38,28)}${g(102,54,0)}${g(98,70,
 <circle cx="46" cy="54" r="2.2" fill="#fff"/><circle cx="78" cy="54" r="2.2" fill="#fff"/>
 <circle cx="33" cy="70" r="6" fill="#FF5C5C" opacity=".35"/><circle cx="87" cy="70" r="6" fill="#FF5C5C" opacity=".35"/>${mouth}</svg></div>`}
 
-const FW=[["agua","water","💧"],["pan","bread","🍞"],["leche","milk","🥛"],["manzana","apple","🍎"],["gato","cat","🐱"],["perro","dog","🐶"],["libro","book","📘"],["casa","house","🏠"],["sol","sun","☀️"],["luna","moon","🌙"],["flor","flower","🌸"],["pez","fish","🐟"]];
-const FS=[["Yo quiero agua","I want water",["eat","the"]],["El gato come pan","The cat eats bread",["drinks","a"]],["Ella bebe leche","She drinks milk",["eats","red"]],["Mi perro es grande","My dog is big",["cat","small"]],["Buenos días, amigo","Good morning, friend",["night","dog"]],["La casa es roja","The house is red",["green","a"]]];
-const TOPICS=['greetings','food and drink','travel','family','weather','shopping','work','hobbies','animals','directions','feelings','home','health','the city','time and dates','restaurants'];
+/* ---------- lesson generation ---------- */
+const FW=[["agua","water","💧"],["pan","bread","🍞"],["leche","milk","🥛"],["gato","cat","🐱"],["perro","dog","🐶"],["casa","house","🏠"],["sol","sun","☀️"],["flor","flower","🌸"]];
+const FS=[["Yo quiero agua","I want water",["eat","the"]],["El gato come pan","The cat eats bread",["drinks","a"]],["Mi perro es grande","My dog is big",["cat","small"]],["La casa es roja","The house is red",["green","a"]]];
 function fallback(){return{code:'es-ES',words:shuf(FW).slice(0,4).map(w=>({t:w[0],en:w[1],emoji:w[2],rom:''})),sentences:shuf(FS).slice(0,3).map(s=>({t:s[0],en:s[1],distractors:s[2],rom:''}))}}
 async function ask(p,sample){if(sample)return sample.json(p,{cache:false,modelTier:'quick'});const r=await fetch('/api/lesson',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt:p})});if(!r.ok)throw new Error('Lesson service error '+r.status);return r.json()}
-async function gen(){
+async function gen(n){
 const sample=window.claude&&await claude.use('sample');
-const lvl=Math.min(10,Math.floor(S.lessons/3)+1),topic=TOPICS[Math.floor(Math.random()*TOPICS.length)];
-const p=`You write language lessons for an English speaker learning ${S.lang}. Level ${lvl} of 10 (1 = absolute beginner). Topic: ${topic}. Do not reuse these recent words: ${S.seen.slice(-30).join(', ')||'none'}.
-Return ONLY JSON, no markdown: {"code":"BCP-47 tag for speech synthesis, e.g. es-ES","words":[4 distinct items {"t":"word in ${S.lang}, native script","rom":"romanization, or empty string if Latin script","en":"English meaning, 1-2 words","emoji":"one emoji"}],"sentences":[3 items {"t":"natural short sentence in ${S.lang}","rom":"romanization or empty","en":"English translation of 3-7 words","distractors":["two wrong English words"]}]}`;
-for(let k=0;k<2;k++){try{const d=await ask(p,sample);
-if(d&&typeof d.code==='string'&&Array.isArray(d.words)&&d.words.length>=4&&Array.isArray(d.sentences)&&d.sentences.length>=3&&d.words.every(w=>w.t&&w.en)&&d.sentences.every(s=>s.t&&s.en&&Array.isArray(s.distractors)))return d}catch(e){if(k){if(/^spanish$/i.test(S.lang.trim()))return fallback();throw e}}}
+const u=Math.min(7,Math.floor(n/4)),k=n%4,c=C();
+const p=`You write language lessons for an English speaker learning ${S.lang}. Course level ${u+1} of 8 (level 1 = absolute beginner with single common words and 2-4 word sentences; level 8 = upper beginner with full sentences, past or future tense, 6-9 words). Unit theme: ${UN[u]}. This is lesson ${k+1} of 4 in the unit: lesson 1 uses the easiest vocabulary of the theme, lesson 4 the hardest words and longest sentences. Do not reuse these words: ${(c&&c.seen||[]).slice(-30).join(', ')||'none'}.
+Return ONLY JSON, no markdown: {"code":"BCP-47 tag for speech synthesis, e.g. es-ES","words":[4 distinct items {"t":"word in ${S.lang}, native script","rom":"romanization, or empty string if Latin script","en":"English meaning, 1-2 words","emoji":"one emoji"}],"sentences":[3 items {"t":"natural sentence in ${S.lang}","rom":"romanization or empty","en":"English translation","distractors":["two wrong English words"]}]}`;
+for(let i=0;i<2;i++){try{const d=await ask(p,sample);
+if(d&&typeof d.code==='string'&&Array.isArray(d.words)&&d.words.length>=4&&Array.isArray(d.sentences)&&d.sentences.length>=3&&d.words.every(w=>w.t&&w.en)&&d.sentences.every(s=>s.t&&s.en&&Array.isArray(s.distractors)))return d}catch(e){if(i){if(/^spanish$/i.test(S.lang.trim()))return fallback();throw e}}}
 throw new Error('The lesson came back in the wrong shape. Try again.')}
+
+/* ---------- screens ---------- */
+const LANGS=['Spanish','French','Japanese','German','Korean','Italian','Portuguese','Hindi','Mandarin Chinese','Arabic'];
+function pick(){
+app.innerHTML=`<div class="top"><button class="x" id="bk" aria-label="Back">←</button><div class="logo">lolo</div><div style="width:40px"></div></div>
+<div class="stage"><div class="bubble">Which language do you want to learn?</div>${mascot()}</div>
+<div class="card"><label for="lang">Type any language</label><input id="lang" value="${esc(S.lang)}" maxlength="40" autocomplete="off">
+<div class="chips">${LANGS.map(c=>`<button class="chip">${c}</button>`).join('')}</div></div>
+<button class="btn" id="ok">Continue</button>`;
+$('#bk').onclick=home;
+app.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{S.lang=b.textContent;save();home()});
+$('#ok').onclick=()=>{S.lang=$('#lang').value.trim()||'Spanish';save();home()}}
+
+function place(){
+const L2=[[0,'🌱','Brand new',`I don’t know any ${S.lang} yet`],[2,'🌿','I know a few words','Hello, thanks, simple phrases'],[4,'🌳','I know the basics','I can have a simple chat']];
+app.innerHTML=`<div class="top"><div class="logo">lolo</div></div><div class="stage"><div class="bubble">Where should we start in ${esc(S.lang)}?</div>${mascot()}</div>
+<div class="opts">${L2.map(o=>`<button class="opt pl" data-u="${o[0]}"><span>${o[1]}</span><div>${o[2]}<small>${esc(o[3])}</small></div></button>`).join('')}</div>
+<button class="link" id="pk">Pick a different language</button>`;
+app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{S.c[S.lang]={d:+b.dataset.u*4,seen:[]};save();home()});
+$('#pk').onclick=pick}
 
 function home(){
 if(TTS)speechSynthesis.cancel();
-const done=S.last===today(),st=liveStreak(),lvl=Math.floor(S.xp/100)+1,pct=S.xp%100;
-const now=new Date(),dow=(now.getDay()+6)%7,nm=['M','T','W','T','F','S','S'];
-let wk='';for(let i=0;i<7;i++){const d=new Date(now);d.setDate(now.getDate()-dow+i);const k=dstr(d);
-wk+=`<div class="day"><div class="dot ${S.days.includes(k)?'done':''} ${i===dow?'today':''}">${S.days.includes(k)?'🔥':''}</div>${nm[i]}</div>`}
-const msg=done?`Streak safe for today (${st} days). Want another lesson?`:st>0?`Day ${st+1} is waiting. Don’t let the streak go cold!`:`Hi! I’m Lolo. Pick a language and let’s talk.`;
-const chips=['Spanish','French','Japanese','German','Korean','Italian','Portuguese','Hindi','Mandarin Chinese','Arabic'];
+if(!S.c[S.lang])return place();
+const c=C(),done=S.last===today(),st=liveStreak(),n=c.d,u=Math.min(7,Math.floor(n/4));
+const msg=n>=32?'You finished the whole path! Replay any lesson.':done?`Streak safe! Next up: ${UN[u]}.`:st>0?`Day ${st+1}! Keep the streak alive.`:`Ready for ${UN[u]}? Tap the green circle!`;
+let path='';
+for(let i=0;i<8;i++){path+=`<div class="ub" style="background:${COL[i]}"><span>${UE[i]} Unit ${i+1}</span><b>${UN[i]}</b></div>`;
+for(let k=0;k<4;k++){const m=i*4+k,off=[0,44,0,-44][k],cls=m<n?'done':m===n?'cur':'lock';
+path+=`<button class="node ${cls}" data-n="${m}" style="margin-left:calc(50% - 34px + ${off}px)" aria-label="Lesson ${m+1}, ${cls==='lock'?'locked':cls==='cur'?'next':'completed'}">${m<n?'✓':m===n?'★':'🔒'}</button>`}}
 app.innerHTML=`<div class="top"><div class="logo">lolo</div><div class="pill">🔥 ${st}</div><div class="pill">⭐ ${S.xp} XP</div></div>
-<div class="stage"><div class="bubble">${msg}</div>${mascot(done?'cheer':'happy')}</div>
-<div class="card"><label for="lang">I’m learning</label><input id="lang" value="${esc(S.lang)}" maxlength="40" autocomplete="off">
-<div class="chips">${chips.map(c=>`<button class="chip ${c===S.lang?'on':''}">${c}</button>`).join('')}</div></div>
-<div class="card"><div class="week">${wk}</div></div>
-<div class="card stats"><div><span class="big">${S.lessons}</span>lessons</div><div><span class="big">${S.best}</span>best streak</div><div><span class="big">Lv ${lvl}</span>${100-pct} XP to go<div class="lvl"><i style="width:${pct}%"></i></div></div></div>
-<button class="btn" id="go">Start a lesson</button>
-<p class="hint">${TTS?'Turn your volume up: Lolo reads every word aloud.':'This browser has no speech voice.'}${SR?' Allow the mic to practise speaking.':''}</p>`;
-$('#lang').onchange=e=>{S.lang=e.target.value.trim()||'Spanish';save();home()};
-app.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{S.lang=b.textContent;save();home()});
-$('#go').onclick=()=>{S.lang=$('#lang').value.trim()||'Spanish';save();go()}}
+<div class="row"><button class="pill" id="lg">🌍 ${esc(S.lang)} ▾</button><button class="pill" id="lv">🎚️ Change level</button><button class="pill" id="snd">🔊 Test sound</button></div>
+<div class="stage"><div class="bubble" id="bb">${msg}</div>${mascot(done?'cheer':'happy')}</div>${path}`;
+$('#lg').onclick=pick;$('#lv').onclick=place;
+$('#snd').onclick=()=>{unlock();speak('Sound is working!','en-US');$('#bb').textContent=TTS?'Did you hear me? If not, check the silent switch and volume.':'This browser has no speech voice.'};
+app.querySelectorAll('.node').forEach(b=>b.onclick=()=>{const m=+b.dataset.n;if(m>c.d){$('#bb').textContent='Finish the green circle first!';window.scrollTo({top:0,behavior:'smooth'})}else go(m)});
+const cur=$('.node.cur');if(cur)cur.scrollIntoView({block:'center'})}
 
 let L,nextP=null;
 function loading(){app.innerHTML=`<div class="stage"><div class="bubble">Lolo is writing your ${esc(S.lang)} lesson…</div>${mascot('happy','bounce')}</div>`}
-function err(e){app.innerHTML=`<div class="result"><div class="stage"><div class="bubble">Hmm, I couldn’t write that lesson. ${esc(e&&e.message||e&&e.code||'')}</div>${mascot('sad','shake')}</div><button class="btn" id="re">Try again</button><button class="link" id="hm">Back home</button></div>`;
-$('#re').onclick=()=>go();$('#hm').onclick=home}
-async function go(p){loading();try{let d=p?await p:null;if(!d)d=await gen();
+function err(e,n){app.innerHTML=`<div class="result"><div class="stage"><div class="bubble">Hmm, I couldn’t write that lesson. ${esc(e&&e.message||'')}</div>${mascot('sad','shake')}</div><button class="btn" id="re">Try again</button><button class="link" id="hm">Back to path</button></div>`;
+$('#re').onclick=()=>go(n);$('#hm').onclick=home}
+async function go(n){unlock();loading();try{let d=nextP&&nextP.n===n&&nextP.l===S.lang?await nextP.p:null;if(!d)d=await gen(n);nextP=null;
 const w=d.words.slice(0,4),s=d.sentences.slice(0,3);
 const qs=[{t:'mc',w:w[0]},{t:'mc',w:w[1]},{t:'build',s:s[0]},{t:'mc',w:w[2]},{t:'mc',w:w[3]},{t:'build',s:s[1]}];
 if(SR&&!micBad){qs.splice(3,0,{t:'say',x:w[1]});qs.push({t:'say',x:s[2]})}
-L={d,w,code:d.code||'en-US',qs,total:qs.length,i:0,hearts:3,done:0,xp:0,redo:new Set()};
-nextP=gen().catch(()=>null);show()}catch(e){err(e)}}
+L={n,d,w,code:d.code||'en-US',qs,total:qs.length,i:0,hearts:3,done:0,xp:0,redo:new Set()};
+const nn=Math.min(31,n+1);nextP={n:nn,l:S.lang,p:gen(nn).catch(()=>null)};show()}catch(e){err(e,n)}}
 
 const spk=(t,slow)=>`<div class="spks"><button class="spk" data-say="${esc(t)}">🔊 Listen</button>${slow?`<button class="spk" data-say="${esc(t)}" data-r=".5">🐢 Slow</button>`:''}</div>`;
 function wire(){app.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>speak(b.dataset.say,L.code,+b.dataset.r||.9));$('#quit').onclick=home}
@@ -179,8 +206,8 @@ if(q.t==='mc'){
 const w=q.w,opts=shuf(L.w.map(x=>x.en));
 app.innerHTML=head()+`<div class="q">What does this mean?</div><div class="emoji">${esc(w.emoji)}</div><div class="tw">${esc(w.t)}</div>${w.rom?`<div class="rom">${esc(w.rom)}</div>`:''}${spk(w.t,1)}<div class="opts">${opts.map(o=>`<button class="opt">${esc(o)}</button>`).join('')}</div><div id="fb"></div>`;
 wire();speak(w.t,L.code);
-app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const ok=b.textContent===w.en;
-app.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(x.textContent===w.en)x.classList.add('ok')});if(!ok)b.classList.add('no');grade(ok,w.en,q)})
+app.querySelectorAll('.opts .opt').forEach(b=>b.onclick=()=>{const ok=b.textContent===w.en;
+app.querySelectorAll('.opts .opt').forEach(x=>{x.disabled=true;if(x.textContent===w.en)x.classList.add('ok')});if(!ok)b.classList.add('no');grade(ok,w.en,q)})
 }else if(q.t==='build'){
 const s=q.s,tiles=shuf([...s.en.split(' '),...s.distractors.slice(0,2)]);let ans=[];
 app.innerHTML=head()+`<div class="q">Translate into English</div><div class="stage" style="margin:0"><div class="bubble" style="font-size:22px;font-weight:600">${esc(s.t)}</div></div>${s.rom?`<div class="rom">${esc(s.rom)}</div>`:''}${spk(s.t,1)}<div class="slot" id="slot"></div><div class="tiles" id="tiles"></div><button class="btn" id="chk" disabled>Check</button><div id="fb"></div>`;
@@ -218,19 +245,21 @@ $('#fb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><b>${ok?['Perfecto!','Great 
 $('#next').onclick=show;$('#next').focus();$('#fb').scrollIntoView({behavior:'smooth',block:'end'})}
 
 function fail(){
-app.innerHTML=`<div class="result"><div class="stage"><div class="bubble">Out of hearts! Mistakes are how we learn.</div>${mascot('sad','shake')}</div><button class="btn" id="re">New lesson</button><button class="link" id="hm">Back home</button></div>`;
-$('#re').onclick=()=>go(nextP);$('#hm').onclick=home}
+app.innerHTML=`<div class="result"><div class="stage"><div class="bubble">Out of hearts! Mistakes are how we learn.</div>${mascot('sad','shake')}</div><button class="btn" id="re">Try this lesson again</button><button class="link" id="hm">Back to path</button></div>`;
+$('#re').onclick=()=>go(L.n);$('#hm').onclick=home}
 
 function finish(){
 if(TTS)speechSynthesis.cancel();
-const got=L.xp+20+(L.hearts===3?10:0);let note='';S.lessons++;
-if(S.last!==today()){S.streak=(S.last===ago(1))?S.streak+1:1;S.last=today();S.best=Math.max(S.best,S.streak);S.days.push(today());S.days=S.days.slice(-60);note=`🔥 ${S.streak}-day streak!`}
-S.xp+=got;S.seen=[...S.seen,...L.w.map(w=>w.t)].slice(-40);save();
+const c=C(),got=L.xp+20+(L.hearts===3?10:0),notes=[];S.lessons++;
+if(L.n===c.d){c.d++;if(L.n%4===3)notes.push(`🎉 Unit ${Math.floor(L.n/4)+1} complete!`)}
+c.seen=[...(c.seen||[]),...L.w.map(w=>w.t)].slice(-40);
+if(S.last!==today()){S.streak=(S.last===ago(1))?S.streak+1:1;S.last=today();S.best=Math.max(S.best,S.streak);S.days.push(today());S.days=S.days.slice(-60);notes.push(`🔥 ${S.streak}-day streak!`)}
+S.xp+=got;save();
 app.innerHTML=`<div class="result"><div class="stage"><div class="bubble">${L.hearts===3?'Flawless! You’re on fire.':'Lesson complete. Nice work!'}</div>${mascot('cheer','bounce')}</div>
-<div class="res-xp">+${got} XP</div><p style="font-size:22px;font-weight:600;margin:4px 0 18px">${note||'Keep going!'}</p>
+<div class="res-xp">+${got} XP</div><p style="font-size:22px;font-weight:600;margin:4px 0 18px">${notes.join('<br>')||'Keep going!'}</p>
 <div class="card stats"><div><span class="big">${L.hearts}/3</span>hearts left</div><div><span class="big">${S.xp}</span>total XP</div></div>
-<button class="btn" id="nx">Next lesson</button><button class="link" id="hm">Back home</button></div>`;
-$('#nx').onclick=()=>go(nextP);$('#hm').onclick=home}
+<button class="btn" id="hm">Continue</button></div>`;
+$('#hm').onclick=home}
 home();
 </script>
 </body>
