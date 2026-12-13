@@ -6,50 +6,58 @@
 <title>Lolo: Learn Any Language</title>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#EEF0FF;--card:#fff;--ink:#26214A;--mute:#6B678F;--line:#D9DCF5;--pink:#FF8FAE;--pink2:#FF6F95;--sun:#FFC93C;--mint:#2FBF8F;--coral:#FF5C5C;--violet:#6C5CE7;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--bg:#EEF0FF;--card:#fff;--ink:#26214A;--mute:#6B678F;--line:#D9DCF5;--pink:#FF8FAE;--pink2:#FF6F95;--sun:#FFC93C;--mint:#2FBF8F;--coral:#FF5C5C;--violet:#6C5CE7;--c:#2FBF8F;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1B1838;--card:#2A2560;--ink:#F3F1FF;--mute:#A9A5D6;--line:#413A80;--violet:#9A8CFF}}
 :root[data-theme="dark"]{--bg:#1B1838;--card:#2A2560;--ink:#F3F1FF;--mute:#A9A5D6;--line:#413A80;--violet:#9A8CFF}
+html[data-season=winter]{--cap:#BFE9F8;--ce:'❄ ❄ ❄ ❄ ❄ ❄'}
+html[data-season=spring]{--cap:#FFC9DD;--ce:'🌸 🌸 🌸 🌸'}
+html[data-season=summer]{--cap:#FFE08A;--ce:'☀ ☀ ☀ ☀ ☀'}
+html[data-season=autumn]{--cap:#FFCB94;--ce:'🍂 🍂 🍂 🍂'}
 *{box-sizing:border-box}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:'Fredoka',ui-rounded,'Trebuchet MS',system-ui,sans-serif;font-size:17px;line-height:1.4;min-height:100vh}
-#app{max-width:480px;margin:0 auto;padding:16px 18px 60px}
+#app{max-width:480px;margin:0 auto;padding:0 18px 110px;position:relative;z-index:2}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none}
 button:focus-visible,input:focus-visible{outline:3px solid var(--violet);outline-offset:2px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+#fx{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:3}
+.fl{position:absolute;top:-40px;animation:fall linear;opacity:.8}
+@keyframes fall{to{transform:translateY(112vh) rotate(360deg)}}
+.tb{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;justify-content:space-between;gap:8px;padding:12px 0 10px;background:var(--bg)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:14px 0 8px}
 .pill{background:var(--card);border-radius:999px;padding:6px 14px;font-weight:600;display:flex;gap:6px;align-items:center;box-shadow:0 3px 0 var(--line)}
-.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
 .logo{font-weight:700;font-size:26px;color:var(--pink2)}
+.h1{font-size:26px;font-weight:700;margin:14px 0 8px}
 .stage{display:flex;flex-direction:column;align-items:center;margin:10px 0 6px}
 .bubble{background:var(--card);border-radius:20px;padding:12px 16px;text-align:center;max-width:320px;position:relative;box-shadow:0 3px 0 var(--line);font-weight:500}
 .stage .bubble:after{content:"";position:absolute;bottom:-9px;left:50%;margin-left:-10px;border:10px solid transparent;border-bottom:0;border-top-color:var(--card)}
 .mascot{width:150px;margin-top:14px}
+.mascot.sm{width:56px;margin:0}
 .bounce svg{animation:bn .6s ease}
 .shake svg{animation:sk .4s ease}
 @keyframes bn{30%{transform:translateY(-16px) scale(1.05)}60%{transform:translateY(0) scale(.97)}}
 @keyframes sk{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
-.idle svg{animation:fl 3.2s ease-in-out infinite}
-@keyframes fl{50%{transform:translateY(-5px)}}
+.idle svg{animation:fl2 3.2s ease-in-out infinite}
+@keyframes fl2{50%{transform:translateY(-5px)}}
 .card{background:var(--card);border-radius:22px;padding:16px;box-shadow:0 4px 0 var(--line);margin:14px 0}
 .btn{width:100%;padding:15px;border-radius:18px;background:var(--mint);color:#fff;font-weight:700;font-size:19px;box-shadow:0 5px 0 #1E8F6B;transition:transform .08s}
 .btn:active{transform:translateY(4px);box-shadow:0 1px 0 #1E8F6B}
 .btn.alt{background:var(--violet);box-shadow:0 5px 0 #4B3DB8;color:#fff}
-.btn[disabled]{background:var(--line);box-shadow:0 5px 0 var(--mute);color:var(--mute);cursor:default}
+.btn.sm{width:auto;padding:8px 14px;font-size:15px}
 .link{color:var(--mute);text-decoration:underline;display:block;margin:12px auto 0;font-weight:500}
-.stats{display:flex;gap:10px}.stats>div{flex:1;text-align:center}
-.big{font-size:26px;font-weight:700;display:block}
-.bar{flex:1;height:14px;background:var(--line);border-radius:9px;overflow:hidden}
-.bar i{display:block;height:100%;background:var(--mint);border-radius:9px;transition:width .35s}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;text-align:center}
+.big{font-size:24px;font-weight:700;display:block}
+.bar{flex:1;height:16px;background:var(--line);border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--mint);border-radius:9px;transition:width .35s;box-shadow:inset 0 5px 0 rgba(255,255,255,.25)}
 .x{font-size:24px;color:var(--mute);padding:0 6px}
-.q{font-size:21px;font-weight:600;text-align:center;margin:12px 0}
+.q{font-size:22px;font-weight:700;text-align:center;margin:12px 0}
 .emoji{font-size:80px;text-align:center;line-height:1.1}
 .tw{font-size:34px;font-weight:700;text-align:center;color:var(--violet);overflow-wrap:anywhere}
 .rom{text-align:center;color:var(--mute);font-size:16px}
 .spks{display:flex;gap:10px;justify-content:center;margin:10px 0}
 .spk{background:var(--violet);color:#fff;border-radius:999px;padding:8px 16px;font-weight:600;box-shadow:0 3px 0 #4B3DB8}
 .opts{display:grid;gap:10px;margin:16px 0}
-.opt{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px;font-weight:600;font-size:19px;box-shadow:0 3px 0 var(--line);width:100%}
+.opt{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px;font-weight:600;font-size:19px;box-shadow:0 4px 0 var(--line);width:100%}
 .opt.pl{display:flex;align-items:center;gap:14px;text-align:left}
 .opt.pl small{display:block;color:var(--mute);font-weight:400;font-size:14px}
 .opt.pl span{font-size:34px}
@@ -61,45 +69,95 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--violet);outline
 .tile.used{opacity:.25;pointer-events:none}
 .fb{position:sticky;bottom:0;margin:12px -18px 0;padding:14px 18px calc(14px + env(safe-area-inset-bottom,0px));border-radius:22px 22px 0 0}
 .fb.ok{background:#DDF8EE;color:#14664B}.fb.no{background:#FFE3E3;color:#9B2323}
-.fb b{display:block;font-size:20px;margin-bottom:8px}
+.fbr{display:flex;align-items:center;gap:10px;margin-bottom:6px}.fbr b{font-size:21px}
 .mic{width:96px;height:96px;border-radius:50%;background:var(--coral);color:#fff;font-size:42px;box-shadow:0 6px 0 #B83A3A;display:block;margin:14px auto}
 .mic.on{animation:pl 1s infinite}
 @keyframes pl{50%{transform:scale(1.1)}}
 .status{text-align:center;min-height:48px;font-weight:500}
 .res-xp{font-size:44px;font-weight:700;color:var(--sun)}
+.res-st{font-size:46px;margin:6px 0}
 .result{text-align:center}
-.hint{color:var(--mute);font-size:14px;text-align:center;margin:8px 0}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .chip{background:var(--bg);border:2px solid var(--line);border-radius:999px;padding:4px 12px;font-weight:500;font-size:15px}
 #lang{width:100%;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);font-weight:600;font-size:19px}
 label{font-weight:600;color:var(--mute);font-size:15px}
-.ub{border-radius:18px;color:#fff;padding:12px 16px;margin:28px 0 4px;display:flex;flex-direction:column;box-shadow:0 4px 0 rgba(0,0,0,.2)}
-.ub span{font-size:13px;opacity:.9;font-weight:600}.ub b{font-size:20px}
-.node{display:block;width:68px;height:68px;border-radius:50%;margin-top:18px;font-size:28px;font-weight:700;color:#fff}
-.node.done{background:var(--sun);box-shadow:0 6px 0 #D9A400}
-.node.cur{background:var(--mint);box-shadow:0 6px 0 #1E8F6B;animation:pl 1.4s infinite}
-.node.lock{background:var(--line);box-shadow:0 6px 0 var(--mute);color:var(--mute);font-size:22px}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.unit{position:relative;padding-bottom:24px}
+.ub{position:sticky;top:calc(58px + env(safe-area-inset-top,0px));z-index:10;background:var(--c);color:#fff;border-radius:18px;padding:12px 16px;margin:30px 0 8px;display:flex;flex-direction:column;box-shadow:0 5px 0 rgba(0,0,0,.22)}
+.ub:before{content:var(--ce);position:absolute;left:12px;right:12px;top:-14px;height:26px;background:var(--cap);border-radius:16px;color:#fff;font-size:11px;letter-spacing:7px;text-align:center;line-height:26px;overflow:hidden}
+.ub span{font-size:13px;opacity:.92;font-weight:600}.ub b{font-size:20px}
+.it{position:relative;height:112px}
+.nw{position:absolute;top:8px;width:80px;display:flex;flex-direction:column;align-items:center}
+.node{width:80px;height:74px;border-radius:50%;font-size:32px;font-weight:700;color:#fff}
+.node.done{background:var(--sun);box-shadow:0 7px 0 #D9A400}
+.node.cur{background:var(--c);box-shadow:0 7px 0 rgba(0,0,0,.3);animation:pl 1.4s infinite}
+.node.lock{background:var(--line);box-shadow:0 7px 0 var(--mute);color:var(--mute);font-size:24px}
+.stars{margin-top:6px;font-size:16px;letter-spacing:2px}.stars b{color:var(--sun)}.stars i{color:var(--line);font-style:normal}
+.stt{position:absolute;top:-34px;background:var(--card);color:var(--c);font-weight:700;border-radius:12px;padding:3px 12px;font-size:15px;box-shadow:0 3px 0 var(--line);animation:bn 1.4s infinite}
+.stt:after{content:"";position:absolute;bottom:-7px;left:50%;margin-left:-7px;border:7px solid transparent;border-bottom:0;border-top-color:var(--card)}
+.peek{position:absolute;top:0;width:96px;text-align:center}
+.peek .mascot{width:84px;margin:0}
+.pb{font-size:13px;font-weight:600;background:var(--card);border-radius:12px;padding:2px 8px;box-shadow:0 2px 0 var(--line);display:inline-block}
+.chest{position:absolute;top:16px;width:80px;height:70px;font-size:48px}
+.chest.rd{animation:bn 1.2s infinite}.chest:not(.rd):not(.op){filter:grayscale(1);opacity:.5}.chest.op{opacity:.5}
+.deco{position:absolute;top:150px;font-size:62px;opacity:.9}
+#nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--card);border-top:2px solid var(--line);display:none;justify-content:center;gap:6px;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px))}
+#nav button{flex:1;max-width:140px;border-radius:14px;padding:4px;font-size:26px;line-height:1.1;border:2px solid transparent}
+#nav button small{display:block;font-size:12px;font-weight:600;color:var(--mute)}
+#nav button.on{background:var(--bg);border-color:var(--violet)}
+#ts{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:14px;font-weight:600;opacity:0;transition:.25s;z-index:40;pointer-events:none;max-width:90%;text-align:center}
+#ts.on{opacity:1;transform:translateX(-50%)}
+.qc .qt{font-weight:600;margin-bottom:8px}.qr{display:flex;justify-content:space-between;align-items:center;margin-top:8px;color:var(--mute)}
+.sk{background:linear-gradient(135deg,#FF9A3C,#FF5C5C);color:#fff;border-radius:24px;padding:18px;text-align:center;box-shadow:0 5px 0 #C4413A;margin:14px 0;font-weight:600}
+.sk .fire{font-size:72px;line-height:1;animation:bn 1.8s infinite}.sk .n{font-size:48px;font-weight:700;line-height:1}
+.sk .wk{background:rgba(255,255,255,.2);border-radius:16px;padding:10px 6px;margin-top:12px}.sk .wd{color:#fff}
+.wk{display:flex;justify-content:space-between}
+.wd{display:flex;flex-direction:column;align-items:center;font-size:13px;font-weight:600;gap:4px;color:var(--mute)}
+.wd span{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:2px solid var(--line);font-size:18px}
+.wd.on span{background:#FFE7B0;border-color:var(--sun)}.wd.td span{border-color:var(--violet)}
+.w8{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.wi{background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:8px 2px;font-size:30px;line-height:1.1}
+.wi small{display:block;font-size:11px;font-weight:600;color:var(--mute)}
+.wi.eq{border-color:var(--violet);background:var(--card)}.wi.lk span{filter:grayscale(1);opacity:.55}
+.opt.cur{border-color:var(--violet)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#fx{display:none}}
 </style>
 </head>
 <body>
+<div id="fx"></div>
 <div id="app"></div>
+<div id="nav"></div>
+<div id="ts" role="status"></div>
 <script>
 const $=s=>document.querySelector(s),app=$('#app');
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const dstr=d=>d.toLocaleDateString('en-CA'),today=()=>dstr(new Date());
 const ago=n=>{const d=new Date();d.setDate(d.getDate()-n);return dstr(d)};
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const SEA=(m=>m===11||m<2?'winter':m<5?'spring':m<8?'summer':'autumn')(new Date().getMonth());
+document.documentElement.dataset.season=SEA;
+const FXS={winter:['❄️','❄️','✨'],spring:['🌸','🌷','🌸'],summer:['☀️','✨','🌴'],autumn:['🍂','🍁','🍂']};
 
-let S={xp:0,streak:0,last:"",days:[],best:0,lessons:0,lang:"Spanish",c:{}};
+let S={xp:0,streak:0,last:"",days:[],best:0,lessons:0,lang:"Spanish",c:{},gems:0,fz:0,q:{d:'',xp:0,n:0,p:0,cl:[]},av:{own:[],on:{}}};
 try{const v=localStorage.getItem('lolo2');if(v)S=Object.assign(S,JSON.parse(v))}catch(e){}
-if(!S.c)S.c={};
+if(!S.c)S.c={};if(!S.av)S.av={own:[],on:{}};if(!S.av.on)S.av.on={};if(!S.av.own)S.av.own=[];
 const save=()=>{try{localStorage.setItem('lolo2',JSON.stringify(S))}catch(e){}};
 const C=()=>S.c[S.lang];
-const liveStreak=()=>(S.last===today()||S.last===ago(1))?S.streak:0;
+const liveStreak=()=>(S.last===today()||S.last===ago(1)||(S.last===ago(2)&&S.fz>0))?S.streak:0;
 const UN=['Hello & basics','Food & drink','People & family','Travel & places','Daily life','Shopping & money','Work & hobbies','Feelings & opinions'];
 const UE=['👋','🍜','👨‍👩‍👧','✈️','🏡','🛍️','💼','💭'];
+const DECO=['🏔️','🍱','🏘️','🗼','☕','🛒','🏢','🌈'];
+const ICO=['★','💬','🎧','🏆'];
 const COL=['#2FBF8F','#E8628A','#6C5CE7','#E39A00','#2A8FC0','#D4552F','#6F9E22','#A444C4'];
+let TAB='learn';
+
+function drop(set,n,inf){const f=$('#fx');for(let i=0;i<n;i++){const s=document.createElement('span');s.textContent=set[i%set.length];s.className='fl';
+s.style.cssText=`left:${Math.random()*100}%;font-size:${14+Math.random()*16}px;animation-duration:${(inf?8:2.2)+Math.random()*(inf?9:1.6)}s;animation-delay:${Math.random()*(inf?9:.7)}s;animation-iteration-count:${inf?'infinite':1}`;
+f.appendChild(s);if(!inf)setTimeout(()=>s.remove(),4500)}}
+drop(FXS[SEA],14,true);
+function toast(t){const e=$('#ts');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2000)}
+let AC;
+function sfx(ok){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();AC.resume();const t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();o.connect(g);g.connect(AC.destination);o.type='triangle';
+const f=ok?[660,990]:[240,170];o.frequency.setValueAtTime(f[0],t);o.frequency.setValueAtTime(f[1],t+.12);g.gain.setValueAtTime(.18,t);g.gain.exponentialRampToValueAtTime(.001,t+.32);o.start(t);o.stop(t+.32)}catch(e){}}
 
 /* ---------- voice ---------- */
 const TTS='speechSynthesis' in window;
@@ -108,7 +166,7 @@ function pickVoice(code){const p=code.toLowerCase().replace('_','-').split('-')[
 const c=voices.filter(v=>v.lang.toLowerCase().replace('_','-').startsWith(p));
 return c.find(v=>/neural|natural|premium|enhanced|siri|google/i.test(v.name))||c.find(v=>!v.localService)||c[0]}
 function speak(text,code,rate=.9){if(!TTS)return;try{speechSynthesis.cancel();speechSynthesis.resume();const u=new SpeechSynthesisUtterance(text);u.lang=code;const v=pickVoice(code);if(v)u.voice=v;u.rate=rate;speechSynthesis.speak(u)}catch(e){}}
-function unlock(){if(!TTS)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}}
+function unlock(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();AC.resume()}catch(e){}if(!TTS)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}}
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let micBad=false;
 const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\p{L}\p{N} ]/gu,'').replace(/\s+/g,' ').trim();
 function sim(a,b){a=norm(a);b=norm(b);const m=a.length,n=b.length;if(!m&&!n)return 1;
@@ -118,11 +176,27 @@ return 1-d[m][n]/Math.max(m,n)}
 function listen(code){return new Promise((res,rej)=>{try{const r=new SR();r.lang=code;r.interimResults=false;r.maxAlternatives=3;
 r.onresult=e=>res([...e.results[0]].map(a=>a.transcript));r.onerror=e=>rej(e.error||'error');r.onend=()=>rej('nospeech');r.start()}catch(e){rej('not-allowed')}})}
 
+/* ---------- wardrobe ---------- */
+const AVS={cap:'<path d="M26 40 Q60 4 94 40 Z" fill="#2A8FC0"/><rect x="58" y="34" width="46" height="7" rx="3" fill="#1F6D96"/>',
+top:'<rect x="36" y="0" width="48" height="32" rx="4" fill="#26214A"/><rect x="26" y="28" width="68" height="7" rx="3" fill="#26214A"/><rect x="36" y="21" width="48" height="6" fill="#E8403A"/>',
+grad:'<path d="M60 8 L102 24 L60 38 L18 24 Z" fill="#26214A"/><rect x="44" y="30" width="32" height="10" rx="3" fill="#3B3470"/><path d="M96 25 L96 44" stroke="#FFC93C" stroke-width="3"/>',
+crown:'<path d="M38 36 L40 12 L52 24 L60 6 L68 24 L80 12 L82 36 Z" fill="#FFC93C" stroke="#D9A400" stroke-width="2"/>',
+shades:'<rect x="34" y="49" width="21" height="15" rx="5" fill="#26214A"/><rect x="65" y="49" width="21" height="15" rx="5" fill="#26214A"/><path d="M55 54 H65" stroke="#26214A" stroke-width="3"/>',
+specs:'<circle cx="44" cy="56" r="10" fill="none" stroke="#6C5CE7" stroke-width="3"/><circle cx="76" cy="56" r="10" fill="none" stroke="#6C5CE7" stroke-width="3"/><path d="M54 56 H66" stroke="#6C5CE7" stroke-width="3"/>',
+scarf:'<path d="M28 86 Q60 104 92 86 L90 97 Q60 114 30 97 Z" fill="#E8403A"/><rect x="78" y="92" width="11" height="20" rx="4" fill="#C93A33"/>',
+bow:'<path d="M60 94 L44 85 L44 103 Z M60 94 L76 85 L76 103 Z" fill="#6C5CE7"/><circle cx="60" cy="94" r="4.5" fill="#4B3DB8"/>'};
+const maxD=()=>Math.max(0,...Object.values(S.c).map(c=>c.d||0));
+const AV=[['cap','Cap','hat',20,'',()=>true,'🧢'],['top','Top hat','hat',40,'',()=>true,'🎩'],['grad','Grad cap','hat',0,'Finish Unit 1 in any language',()=>maxD()>=4,'🎓'],['crown','Crown','hat',0,'Reach a 7-day streak',()=>S.best>=7,'👑'],
+['shades','Shades','face',30,'',()=>true,'🕶️'],['specs','Glasses','face',25,'',()=>true,'👓'],['scarf','Scarf','neck',0,'Reach a 3-day streak',()=>S.best>=3,'🧣'],['bow','Bow tie','neck',20,'',()=>true,'🎀']];
+const owned=a=>S.av.own.includes(a[0])||(a[3]===0&&a[5]());
+
 /* ---------- mascot ---------- */
 function mascot(m='happy',cls='idle'){
 const mouth=m==='sad'?'<path d="M51 80 Q60 71 69 80" fill="none" stroke="#26214A" stroke-width="3" stroke-linecap="round"/><path d="M39 49 L51 53 M81 49 L69 53" stroke="#26214A" stroke-width="3" stroke-linecap="round"/>':
 m==='cheer'?'<path d="M50 72 Q60 90 70 72 Z" fill="#26214A" stroke="#26214A" stroke-width="3" stroke-linejoin="round"/><path d="M54 79 Q60 85 66 79" fill="#FF5C5C"/>':
 '<path d="M51 72 Q60 81 69 72" fill="none" stroke="#26214A" stroke-width="3" stroke-linecap="round"/>';
+const on=S.av.on,eq=Object.values(on).filter(Boolean).map(i=>AVS[i]||'').join('');
+const acc=on.hat?'':SEA==='winter'?'<path d="M36 36 Q50 2 84 10 Q80 24 84 38 Z" fill="#E8403A"/><ellipse cx="60" cy="36" rx="27" ry="6.5" fill="#fff"/><circle cx="86" cy="11" r="6.5" fill="#fff"/>':SEA==='spring'?'<circle cx="82" cy="30" r="8" fill="#FFD1E1"/><circle cx="82" cy="30" r="3.4" fill="#FFC93C"/>':'';
 const g=(x,y,r)=>`<ellipse cx="${x}" cy="${y}" rx="15" ry="5.5" fill="#FF6F95" transform="rotate(${r} ${x} ${y})"/>`;
 return `<div class="mascot ${cls}"><svg viewBox="0 0 120 112" role="img" aria-label="Lolo the axolotl">
 ${g(22,38,-28)}${g(18,54,0)}${g(22,70,28)}${g(98,38,28)}${g(102,54,0)}${g(98,70,-28)}
@@ -130,7 +204,7 @@ ${g(22,38,-28)}${g(18,54,0)}${g(22,70,28)}${g(98,38,28)}${g(102,54,0)}${g(98,70,
 <ellipse cx="60" cy="62" rx="42" ry="38" fill="#FF8FAE"/><ellipse cx="60" cy="78" rx="26" ry="18" fill="#FFD3DF"/>
 <circle cx="44" cy="56" r="6.5" fill="#26214A"/><circle cx="76" cy="56" r="6.5" fill="#26214A"/>
 <circle cx="46" cy="54" r="2.2" fill="#fff"/><circle cx="78" cy="54" r="2.2" fill="#fff"/>
-<circle cx="33" cy="70" r="6" fill="#FF5C5C" opacity=".35"/><circle cx="87" cy="70" r="6" fill="#FF5C5C" opacity=".35"/>${mouth}</svg></div>`}
+<circle cx="33" cy="70" r="6" fill="#FF5C5C" opacity=".35"/><circle cx="87" cy="70" r="6" fill="#FF5C5C" opacity=".35"/>${mouth}${acc}${eq}</svg></div>`}
 
 /* ---------- lesson generation ---------- */
 const FW=[["agua","water","💧"],["pan","bread","🍞"],["leche","milk","🥛"],["gato","cat","🐱"],["perro","dog","🐶"],["casa","house","🏠"],["sol","sun","☀️"],["flor","flower","🌸"]];
@@ -146,9 +220,13 @@ for(let i=0;i<2;i++){try{const d=await ask(p,sample);
 if(d&&typeof d.code==='string'&&Array.isArray(d.words)&&d.words.length>=4&&Array.isArray(d.sentences)&&d.sentences.length>=3&&d.words.every(w=>w.t&&w.en)&&d.sentences.every(s=>s.t&&s.en&&Array.isArray(s.distractors)))return d}catch(e){if(i){if(/^spanish$/i.test(S.lang.trim()))return fallback();throw e}}}
 throw new Error('The lesson came back in the wrong shape. Try again.')}
 
-/* ---------- screens ---------- */
+/* ---------- shell + tabs ---------- */
+function nav(on){const e=$('#nav');e.style.display=on?'flex':'none';$('#fx').style.display=on&&TAB==='learn'?'block':'none';
+if(on)e.innerHTML=[['learn','🏠','Learn'],['quests','🎯','Quests'],['me','🦎','Profile']].map(t=>`<button data-t="${t[0]}" class="${TAB===t[0]?'on':''}" aria-label="${t[2]}">${t[1]}<small>${t[2]}</small></button>`).join('')}
+$('#nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(TTS)speechSynthesis.cancel();({learn:home,quests:quests,me:me})[b.dataset.t]()};
+function shell(h){app.innerHTML=`<div class="tb"><button class="pill" id="lg">🌍 ${esc(S.lang)} ▾</button><button class="pill" id="sk">🔥 ${liveStreak()}</button><div class="pill">💎 ${S.gems}</div></div>`+h;$('#lg').onclick=pick;$('#sk').onclick=me;nav(1);window.scrollTo(0,0)}
 const LANGS=['Spanish','French','Japanese','German','Korean','Italian','Portuguese','Hindi','Mandarin Chinese','Arabic'];
-function pick(){
+function pick(){nav(0);
 app.innerHTML=`<div class="top"><button class="x" id="bk" aria-label="Back">←</button><div class="logo">lolo</div><div style="width:40px"></div></div>
 <div class="stage"><div class="bubble">Which language do you want to learn?</div>${mascot()}</div>
 <div class="card"><label for="lang">Type any language</label><input id="lang" value="${esc(S.lang)}" maxlength="40" autocomplete="off">
@@ -157,41 +235,70 @@ app.innerHTML=`<div class="top"><button class="x" id="bk" aria-label="Back">←<
 $('#bk').onclick=home;
 app.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{S.lang=b.textContent;save();home()});
 $('#ok').onclick=()=>{S.lang=$('#lang').value.trim()||'Spanish';save();home()}}
-
-function place(){
+function place(){nav(0);
 const L2=[[0,'🌱','Brand new',`I don’t know any ${S.lang} yet`],[2,'🌿','I know a few words','Hello, thanks, simple phrases'],[4,'🌳','I know the basics','I can have a simple chat']];
 app.innerHTML=`<div class="top"><div class="logo">lolo</div></div><div class="stage"><div class="bubble">Where should we start in ${esc(S.lang)}?</div>${mascot()}</div>
 <div class="opts">${L2.map(o=>`<button class="opt pl" data-u="${o[0]}"><span>${o[1]}</span><div>${o[2]}<small>${esc(o[3])}</small></div></button>`).join('')}</div>
 <button class="link" id="pk">Pick a different language</button>`;
-app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{S.c[S.lang]={d:+b.dataset.u*4,seen:[]};save();home()});
+app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{S.c[S.lang]={d:+b.dataset.u*4,seen:[],s:{},ch:{}};save();TAB='learn';home()});
 $('#pk').onclick=pick}
 
 function home(){
-if(TTS)speechSynthesis.cancel();
+TAB='learn';if(TTS)speechSynthesis.cancel();
 if(!S.c[S.lang])return place();
-const c=C(),done=S.last===today(),st=liveStreak(),n=c.d,u=Math.min(7,Math.floor(n/4));
-const msg=n>=32?'You finished the whole path! Replay any lesson.':done?`Streak safe! Next up: ${UN[u]}.`:st>0?`Day ${st+1}! Keep the streak alive.`:`Ready for ${UN[u]}? Tap the green circle!`;
-let path='';
-for(let i=0;i<8;i++){path+=`<div class="ub" style="background:${COL[i]}"><span>${UE[i]} Unit ${i+1}</span><b>${UN[i]}</b></div>`;
-for(let k=0;k<4;k++){const m=i*4+k,off=[0,44,0,-44][k],cls=m<n?'done':m===n?'cur':'lock';
-path+=`<button class="node ${cls}" data-n="${m}" style="margin-left:calc(50% - 34px + ${off}px)" aria-label="Lesson ${m+1}, ${cls==='lock'?'locked':cls==='cur'?'next':'completed'}">${m<n?'✓':m===n?'★':'🔒'}</button>`}}
-app.innerHTML=`<div class="top"><div class="logo">lolo</div><div class="pill">🔥 ${st}</div><div class="pill">⭐ ${S.xp} XP</div></div>
-<div class="row"><button class="pill" id="lg">🌍 ${esc(S.lang)} ▾</button><button class="pill" id="lv">🎚️ Change level</button><button class="pill" id="snd">🔊 Test sound</button></div>
-<div class="stage"><div class="bubble" id="bb">${msg}</div>${mascot(done?'cheer':'happy')}</div>${path}`;
-$('#lg').onclick=pick;$('#lv').onclick=place;
-$('#snd').onclick=()=>{unlock();speak('Sound is working!','en-US');$('#bb').textContent=TTS?'Did you hear me? If not, check the silent switch and volume.':'This browser has no speech voice.'};
-app.querySelectorAll('.node').forEach(b=>b.onclick=()=>{const m=+b.dataset.n;if(m>c.d){$('#bb').textContent='Finish the green circle first!';window.scrollTo({top:0,behavior:'smooth'})}else go(m)});
-const cur=$('.node.cur');if(cur)cur.scrollIntoView({block:'center'})}
+const c=C();c.s=c.s||{};c.ch=c.ch||{};const n=c.d,st=liveStreak();let h='';
+for(let u=0;u<8;u++){const sg=u%2?-1:1;
+h+=`<div class="unit" style="--c:${COL[u]}"><div class="ub"><span>${UE[u]} Unit ${u+1}</span><b>${UN[u]}</b></div>`;
+[0,1,'c',2,3].forEach((k,i)=>{const off=[0,50,76,50,0][i]*sg,pos=`left:calc(50% - 40px + ${off}px)`;
+if(k==='c'){const rd=n>=u*4+2,op=c.ch[u];h+=`<div class="it"><button class="chest ${op?'op':rd?'rd':''}" data-u="${u}" style="${pos}" aria-label="Treasure chest">${op?'✨':'🎁'}</button></div>`;return}
+const m=u*4+k,cls=m<n?'done':m===n?'cur':'lock',s=c.s[m]||1;
+h+=`<div class="it"><div class="nw" style="${pos}">${cls==='cur'?'<div class="stt">START</div>':''}<button class="node ${cls}" data-n="${m}" aria-label="Lesson ${m+1}">${cls==='lock'?'🔒':ICO[k]}</button>${cls==='done'?`<div class="stars">${[0,1,2].map(j=>j<s?'<b>★</b>':'<i>★</i>').join('')}</div>`:''}</div>${cls==='cur'?`<div class="peek" style="${off>=0?'left':'right'}:3%">${mascot('happy','idle')}<div class="pb">${st>0?'Keep it up!':'Let’s go!'}</div></div>`:''}</div>`});
+h+=`<div class="deco" style="${sg>0?'right':'left'}:5%">${DECO[u]}</div></div>`}
+shell(h);
+app.querySelectorAll('.node').forEach(b=>b.onclick=()=>{const m=+b.dataset.n;if(m>c.d)toast('Finish the lesson before it first!');else go(m)});
+app.querySelectorAll('.chest').forEach(b=>b.onclick=()=>{const u=+b.dataset.u;if(c.ch[u])return toast('Already opened!');if(n<u*4+2)return toast('Finish 2 lessons in this unit to open it');
+c.ch[u]=1;S.gems+=15;save();drop(['💎','✨','⭐'],22);toast('You found 15 💎!');home()});
+const cu=$('.node.cur');if(cu)cu.scrollIntoView({block:'center'})}
 
+function qs(){if(!S.q||S.q.d!==today())S.q={d:today(),xp:0,n:0,p:0,cl:[]}}
+const QD=[['Earn 40 XP','xp',40,10],['Finish 2 lessons','n',2,10],['Get a perfect lesson','p',1,20]];
+function quests(){TAB='quests';qs();
+shell(`<div class="h1">Daily quests</div>${QD.map((q,i)=>{const v=Math.min(S.q[q[1]],q[2]),ok=v>=q[2],cl=S.q.cl.includes(i);
+return `<div class="card qc"><div class="qt">${q[0]}</div><div style="display:flex"><div class="bar"><i style="width:${v/q[2]*100}%"></i></div></div><div class="qr"><small>${v}/${q[2]}</small>${cl?'<b>Claimed ✓</b>':ok?`<button class="btn sm" data-i="${i}">Claim ${q[3]} 💎</button>`:`<span>${q[3]} 💎</span>`}</div></div>`}).join('')}
+<p class="rom">New quests every day. Finish a lesson on the path to make progress.</p>`);
+app.querySelectorAll('.btn.sm').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;S.gems+=QD[i][3];S.q.cl.push(i);save();drop(['💎','✨'],18);quests()})}
+
+const weekRow=()=>{const now=new Date(),dow=(now.getDay()+6)%7;return `<div class="wk">${['M','T','W','T','F','S','S'].map((l,i)=>{const d=new Date(now);d.setDate(now.getDate()-dow+i);const on=S.days.includes(dstr(d));return `<div class="wd${on?' on':''}${i===dow?' td':''}"><span>${on?'🔥':''}</span>${l}</div>`}).join('')}</div>`};
+function me(){TAB='me';const lvl=Math.floor(S.xp/100)+1,pct=S.xp%100;
+const WD=AV.map(a=>{const o=owned(a),eq=S.av.on[a[2]]===a[0];return `<button class="wi${eq?' eq':''}${o?'':' lk'}" data-i="${a[0]}" aria-label="${a[1]}"><span>${a[6]}</span><small>${o?(eq?'On':a[1]):a[3]?'💎 '+a[3]:'🔒'}</small></button>`}).join('');
+const LG=Object.keys(S.c).map(k=>{const c=S.c[k],d=Math.min(32,c.d||0);return `<button class="opt pl${k===S.lang?' cur':''}" data-l="${esc(k)}"><span>🌍</span><div style="flex:1">${esc(k)}<small>Unit ${Math.min(8,Math.floor(d/4)+1)} · ${d}/32 lessons</small><div style="display:flex;margin-top:4px"><div class="bar"><i style="width:${d/32*100}%"></i></div></div></div></button>`}).join('');
+shell(`<div class="stage">${mascot('cheer')}<div class="h1">Level ${lvl}</div></div><div class="card"><div style="display:flex"><div class="bar"><i style="width:${pct}%"></i></div></div><p class="rom" style="margin:6px 0 0">${100-pct} XP to level ${lvl+1}</p></div>
+<div class="sk"><div class="fire">🔥</div><div class="n">${liveStreak()}</div><div>day streak</div>${weekRow()}</div>
+<div class="h1">Wardrobe</div><div class="card"><div class="w8">${WD}</div><p class="rom" style="margin:8px 0 0" id="wm">Tap an item to wear it. Earn 💎 from lessons, chests and quests.</p></div>
+<div class="h1">My languages</div><div class="opts">${LG}</div><button class="btn alt" id="add">➕ Add a language</button>
+<div class="card g3" style="margin-top:16px"><div><span class="big">🏆 ${S.best}</span>best</div><div><span class="big">⭐ ${S.xp}</span>XP</div><div><span class="big">📚 ${S.lessons}</span>lessons</div><div><span class="big">💎 ${S.gems}</span>gems</div><div><span class="big">🧊 ${S.fz}</span>freezes</div></div>
+<button class="btn alt" id="fz">🧊 Buy streak freeze (30 💎)</button><p class="rom">A freeze saves your streak if you miss one day.</p>
+<button class="btn" id="lv" style="margin-top:12px">🎚️ Change my level</button>
+<button class="btn alt" id="snd" style="margin-top:12px">🔊 Test sound</button>`);
+app.querySelectorAll('.wi').forEach(b=>b.onclick=()=>{const a=AV.find(x=>x[0]===b.dataset.i);
+if(!owned(a)){if(a[3]===0)return toast('Unlock: '+a[4]);if(S.gems<a[3])return toast(`You need ${a[3]} 💎`);S.gems-=a[3];S.av.own.push(a[0]);toast(a[1]+' unlocked!')}
+S.av.on[a[2]]=S.av.on[a[2]]===a[0]?'':a[0];save();me()});
+app.querySelectorAll('.opts .opt').forEach(b=>b.onclick=()=>{S.lang=b.dataset.l;save();TAB='learn';home()});
+$('#add').onclick=pick;
+$('#fz').onclick=()=>{if(S.gems<30)return toast('You need 30 💎. Open chests and finish quests!');S.gems-=30;S.fz++;save();toast('Streak freeze added 🧊');me()};
+$('#lv').onclick=place;
+$('#snd').onclick=()=>{unlock();speak('Sound is working!','en-US');sfx(true);toast(TTS?'Did you hear me? If not, check the silent switch and volume.':'This browser has no speech voice.')}}
+
+/* ---------- lesson ---------- */
 let L,nextP=null;
-function loading(){app.innerHTML=`<div class="stage"><div class="bubble">Lolo is writing your ${esc(S.lang)} lesson…</div>${mascot('happy','bounce')}</div>`}
-function err(e,n){app.innerHTML=`<div class="result"><div class="stage"><div class="bubble">Hmm, I couldn’t write that lesson. ${esc(e&&e.message||'')}</div>${mascot('sad','shake')}</div><button class="btn" id="re">Try again</button><button class="link" id="hm">Back to path</button></div>`;
+function loading(){nav(0);app.innerHTML=`<div class="stage"><div class="bubble">Lolo is writing your ${esc(S.lang)} lesson…</div>${mascot('happy','bounce')}</div>`}
+function err(e,n){nav(0);app.innerHTML=`<div class="result"><div class="stage"><div class="bubble">Hmm, I couldn’t write that lesson. ${esc(e&&e.message||'')}</div>${mascot('sad','shake')}</div><button class="btn" id="re">Try again</button><button class="link" id="hm">Back to path</button></div>`;
 $('#re').onclick=()=>go(n);$('#hm').onclick=home}
 async function go(n){unlock();loading();try{let d=nextP&&nextP.n===n&&nextP.l===S.lang?await nextP.p:null;if(!d)d=await gen(n);nextP=null;
 const w=d.words.slice(0,4),s=d.sentences.slice(0,3);
-const qs=[{t:'mc',w:w[0]},{t:'mc',w:w[1]},{t:'build',s:s[0]},{t:'mc',w:w[2]},{t:'mc',w:w[3]},{t:'build',s:s[1]}];
-if(SR&&!micBad){qs.splice(3,0,{t:'say',x:w[1]});qs.push({t:'say',x:s[2]})}
-L={n,d,w,code:d.code||'en-US',qs,total:qs.length,i:0,hearts:3,done:0,xp:0,redo:new Set()};
+const qs2=[{t:'mc',w:w[0]},{t:'mc',w:w[1]},{t:'build',s:s[0]},{t:'mc',w:w[2]},{t:'mc',w:w[3]},{t:'build',s:s[1]}];
+if(SR&&!micBad){qs2.splice(3,0,{t:'say',x:w[1]});qs2.push({t:'say',x:s[2]})}
+L={n,d,w,code:d.code||'en-US',qs:qs2,total:qs2.length,i:0,hearts:3,done:0,xp:0,miss:0,redo:new Set()};
 const nn=Math.min(31,n+1);nextP={n:nn,l:S.lang,p:gen(nn).catch(()=>null)};show()}catch(e){err(e,n)}}
 
 const spk=(t,slow)=>`<div class="spks"><button class="spk" data-say="${esc(t)}">🔊 Listen</button>${slow?`<button class="spk" data-say="${esc(t)}" data-r=".5">🐢 Slow</button>`:''}</div>`;
@@ -230,8 +337,8 @@ const next=(xp)=>{L.done++;L.xp+=xp;L.i++;show()};
 $('#skip').onclick=()=>next(0);
 $('#mic').onclick=async()=>{const m=$('#mic');if(TTS)speechSynthesis.cancel();m.classList.add('on');$('#st').textContent='Listening…';
 try{const alts=await listen(L.code),best=Math.max(...alts.map(a=>sim(a,x.t))),pct=Math.round(best*100);m.classList.remove('on');
-if(best>=.75){$('#st').innerHTML=`I heard “${esc(alts[0])}” (${pct}% match)`;
-$('#fb').innerHTML=`<div class="fb ok"><b>${best>=.9?'Perfect pronunciation!':'Nicely said!'}</b><button class="btn" id="next">Continue</button></div>`;$('#next').onclick=()=>next(10);$('#fb').scrollIntoView({behavior:'smooth',block:'end'})}
+if(best>=.75){sfx(true);$('#st').innerHTML=`I heard “${esc(alts[0])}” (${pct}% match)`;
+$('#fb').innerHTML=`<div class="fb ok"><div class="fbr">${mascot('cheer','sm')}<b>${best>=.9?'Perfect pronunciation!':'Nicely said!'}</b></div><button class="btn" id="next">Continue</button></div>`;$('#next').onclick=()=>next(10);$('#fb').scrollIntoView({behavior:'smooth',block:'end'})}
 else{$('#st').innerHTML=`I heard “${esc(alts[0])}” (${pct}% match). Listen again, then tap the mic to retry.`;
 $('#fb').innerHTML=`<button class="link" id="next">Move on (no XP)</button>`;$('#next').onclick=()=>next(0)}
 }catch(e){m.classList.remove('on');
@@ -239,25 +346,29 @@ if(e==='not-allowed'||e==='service-not-allowed'){micBad=true;$('#st').textConten
 else $('#st').textContent=e==='nospeech'||e==='no-speech'?'I didn’t hear anything. Tap the mic and try again.':'Speech check isn’t working right now. You can retry or skip.'}}}
 
 function grade(ok,ans,q){
-const first=!L.redo.has(q);
-if(ok){if(first)L.xp+=10;L.done++;L.i++}else{L.hearts--;L.redo.add(q);L.qs.push(q);L.i++}
-$('#fb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><b>${ok?['Perfecto!','Great job!','Yes!'][L.i%3]:'Not quite'}</b>${ok?'':`Answer: ${esc(ans)}<br>`}<button class="btn ${ok?'':'alt'}" id="next" style="margin-top:10px">Continue</button></div>`;
+const first=!L.redo.has(q);sfx(ok);
+if(ok){if(first)L.xp+=10;L.done++;L.i++}else{L.hearts--;L.miss++;L.redo.add(q);L.qs.push(q);L.i++}
+$('#fb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><div class="fbr">${mascot(ok?'cheer':'sad','sm')}<b>${ok?['Perfecto!','Great job!','Yes!'][L.i%3]:'Not quite'}</b></div>${ok?'':`<div>Answer: ${esc(ans)}</div>`}<button class="btn ${ok?'':'alt'}" id="next" style="margin-top:10px">Continue</button></div>`;
 $('#next').onclick=show;$('#next').focus();$('#fb').scrollIntoView({behavior:'smooth',block:'end'})}
 
-function fail(){
+function fail(){nav(0);
 app.innerHTML=`<div class="result"><div class="stage"><div class="bubble">Out of hearts! Mistakes are how we learn.</div>${mascot('sad','shake')}</div><button class="btn" id="re">Try this lesson again</button><button class="link" id="hm">Back to path</button></div>`;
 $('#re').onclick=()=>go(L.n);$('#hm').onclick=home}
 
 function finish(){
 if(TTS)speechSynthesis.cancel();
-const c=C(),got=L.xp+20+(L.hearts===3?10:0),notes=[];S.lessons++;
-if(L.n===c.d){c.d++;if(L.n%4===3)notes.push(`🎉 Unit ${Math.floor(L.n/4)+1} complete!`)}
+const c=C(),got=L.xp+20+(L.hearts===3?10:0),notes=[],stars=L.miss===0?3:L.miss===1?2:1;S.lessons++;S.gems+=3;const first=S.last!==today();
+c.s=c.s||{};c.s[L.n]=Math.max(c.s[L.n]||0,stars);
+if(L.n===c.d){c.d++;if(L.n%4===3){S.gems+=20;notes.push(`🎉 Unit ${Math.floor(L.n/4)+1} complete! +20 💎`)}}
 c.seen=[...(c.seen||[]),...L.w.map(w=>w.t)].slice(-40);
-if(S.last!==today()){S.streak=(S.last===ago(1))?S.streak+1:1;S.last=today();S.best=Math.max(S.best,S.streak);S.days.push(today());S.days=S.days.slice(-60);notes.push(`🔥 ${S.streak}-day streak!`)}
+if(S.last!==today()){let keep=S.last===ago(1);
+if(!keep&&S.last===ago(2)&&S.fz>0){S.fz--;keep=true;notes.push('🧊 A streak freeze saved your streak!')}
+S.streak=keep?S.streak+1:1;S.last=today();S.best=Math.max(S.best,S.streak);S.days.push(today());S.days=S.days.slice(-60)}
+qs();S.q.xp+=got;S.q.n++;if(L.miss===0)S.q.p++;
 S.xp+=got;save();
-app.innerHTML=`<div class="result"><div class="stage"><div class="bubble">${L.hearts===3?'Flawless! You’re on fire.':'Lesson complete. Nice work!'}</div>${mascot('cheer','bounce')}</div>
-<div class="res-xp">+${got} XP</div><p style="font-size:22px;font-weight:600;margin:4px 0 18px">${notes.join('<br>')||'Keep going!'}</p>
-<div class="card stats"><div><span class="big">${L.hearts}/3</span>hearts left</div><div><span class="big">${S.xp}</span>total XP</div></div>
+nav(0);$('#fx').style.display='block';drop(['🎉','⭐','✨','💖'],30);sfx(true);
+app.innerHTML=`<div class="result"><div class="stage"><div class="bubble">${L.miss===0?'Flawless! You’re on fire.':'Lesson complete. Nice work!'}</div>${mascot('cheer','bounce')}</div>
+<div class="res-st">${'⭐'.repeat(stars)}</div><div class="res-xp">+${got} XP</div><p style="font-size:20px;font-weight:600;margin:4px 0 14px">${notes.concat(['+3 💎']).join('<br>')}</p>${first?`<div class="sk"><div class="fire">🔥</div><div class="n">${S.streak}</div><div>day streak!</div>${weekRow()}</div>`:''}<div style="height:16px"></div>
 <button class="btn" id="hm">Continue</button></div>`;
 $('#hm').onclick=home}
 home();
